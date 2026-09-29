@@ -1,0 +1,29 @@
+# Model configuration accompanying the pretrained Ours Fast proposal checkpoint.
+distill_ckpt: checkpoints/rough_flower/distilled_appearance.pt
+xml_file: assets/luminaires/rough_flower/unified_emitter.xml
+
+model:
+  path: models.importance_sampling_discrete_grid.ConditionalDiscreteGridMap
+  samples_dim: 2
+  condition_dim: 4
+  network_backend: tcnn
+  grid_resolution: 16
+  map_channels: 1
+  tcnn_config_path: configs/sampling/sampling_net_large_4dencoding.json
+  channel_conditioning: true
+  channel_num_classes: 3
+
+data:
+  importance_sampling_representation: discrete_grid
+  include_theta_c: true
+  proposal_domain: sphcap
+  perspective_scale: 1.0
+  cap_parameterization: disk_concentric
+  sphere_center: [0.0, 0.0, 0.0]
+  sphere_radius: 0.5
+  max_distance_multiplier: 15.0
+  radius_sampling_mode: uniform
+
+device: cuda
+distill_tcnn_config: configs/distill/appearance_net_9d_hash_large.json
+distill_dir_space: world

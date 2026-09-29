@@ -1,0 +1,65 @@
+# PureLight "Ours Fast": biased RGB discrete-grid importance sampling.
+experiments_dir: outputs/importance/ours_fast
+distill_ckpt: outputs/appearance/distilled_model_torch_normals.pt
+xml_file: assets/luminaires/rough_flower/unified_emitter.xml
+
+model:
+  path: models.importance_sampling_discrete_grid.ConditionalDiscreteGridMap
+  samples_dim: 2
+  condition_dim: 4
+  network_backend: tcnn
+  grid_resolution: 16
+  map_channels: 1
+  tcnn_config_path: configs/sampling/sampling_net_large_4dencoding.json
+  channel_conditioning: true
+  channel_num_classes: 3
+
+data:
+  importance_sampling_representation: discrete_grid
+  include_theta_c: true
+  proposal_domain: sphcap
+  perspective_scale: 1.0
+  cap_parameterization: disk_concentric
+  sphere_center: [0.0, 0.0, 0.0]
+  sphere_radius: 0.5
+  max_distance_multiplier: 15.0
+  radius_sampling_mode: uniform
+
+training:
+  steps_per_epoch: 1000
+  n_epochs: 100
+  batch_size: 1024
+  optimizer: adamw
+  lr: 0.001
+  grad_clip_norm: 2.0
+  skip_nonfinite_steps: true
+  lr_scheduler: cosine
+  lr_patience: 0
+  lr_factor: 0.5
+  lr_min: 1.0e-6
+  loss_scale: 1.0
+  loss_mode: mse_linear
+  log_map_target_margin: 2.0
+  log_map_backward_max: 2.0
+  linear_mse_error_grad_cap: 5000.0
+  train_cell_jitter_samples_per_axis: 4
+  train_cell_jitter_stratified: true
+
+lr_schedule: cosine
+lr_warmup_steps: 0
+min_lr_ratio: 0.01
+ema_decay: 0.999
+validation:
+  validation_enabled: true
+  validation_every: 1
+  validation_views: 9
+  validation_distance_multipliers: [1, 5, 9.9]
+  validation_hist_res: 256
+  validation_gt_box_filter_samples_per_axis: 0
+  validation_chunk: 262144
+  validation_save_individual: true
+log_freq: 50
+save_freq: 5
+device: cuda
+distill_tcnn_config: configs/distill/appearance_net_9d_hash_large.json
+distill_dir_space: world

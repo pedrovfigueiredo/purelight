@@ -1,0 +1,34 @@
+{
+    "encoding": {
+        "otype": "Composite",
+        "nested": [
+            {
+                "otype": "HashGrid",
+                "n_levels": 8,     
+                "n_features_per_level": 8,
+                "log2_hashmap_size": 19,
+                "base_resolution": 16,
+                "per_level_scale": 2.0,
+                "interpolation": "Smoothstep",
+                "n_dims_to_encode": 3
+            },
+            {
+                "n_dims_to_encode": 3,
+                "otype": "SphericalHarmonics",
+                "degree": 5
+            },
+            {
+                "n_dims_to_encode": 3,
+                "otype": "SphericalHarmonics",
+                "degree": 5
+            }
+        ]
+    },
+    "network": {
+        "otype": "CutlassMLP",
+        "activation": "ReLU",
+        "output_activation": "None",
+        "n_neurons": 512,
+        "n_hidden_layers": 5
+    }
+}

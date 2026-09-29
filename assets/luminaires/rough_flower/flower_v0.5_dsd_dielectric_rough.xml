@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scene version="0.5.0">
+    <integrator type="path">
+    <!-- <integrator type="bdpt"> -->
+        <integer name="maxDepth" value="-1" />
+        <integer name="rrDepth" value="5" />
+    </integrator>
+
+    <sensor type="perspective">
+        <float name="fov" value="35" />
+        <string name="fovAxis" value="smaller" />
+        <float name="nearClip" value="0.1" />
+        <float name="farClip" value="10000.0" />
+        <transform name="toWorld">
+            <lookat origin="0, 0.03, -6" target="0, 0.03, 0.03" up="0, 1, 0" />
+        </transform>
+        <sampler type="independent">
+            <integer name="sampleCount" value="256" />
+            <!-- <integer name="sampleCount" value="1024" /> -->
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="256" />
+            <integer name="height" value="256" />
+            <rfilter type="box" />
+            <string name="pixelFormat" value="rgb" />
+            <string name="componentFormat" value="float32" />
+            <boolean name="banner" value="false" />
+        </film>
+    </sensor>
+
+    <!-- Flower frame and petal materials -->
+    <bsdf type="roughconductor" id="flower_v05_frame-material">
+        <float name="alpha" value="0.01" />
+        <string name="distribution" value="ggx" />
+        <rgb name="specularReflectance" value="0.03 0.03 0.035" />
+    </bsdf>
+
+    <bsdf type="dielectric" id="flower_v05_glass_inner_shell-material">
+        <float name="intIOR" value="1.0" />
+        <float name="extIOR" value="1.5" />
+        <!-- <float name="alpha" value="0.05" /> -->
+        <rgb name="specularReflectance" value="1.0 0.9 0.98" />
+        <rgb name="specularTransmittance" value="1.0 0.9 0.98" />
+    </bsdf>
+
+    <bsdf type="dielectric" id="flower_v05_glass_middle_shell-material">
+        <float name="intIOR" value="1.5" />
+        <float name="extIOR" value="1.0" />
+    </bsdf>
+
+    <bsdf type="dielectric" id="flower_v05_glass_inner-material-nocolor">
+        <float name="intIOR" value="1.5" />
+        <float name="extIOR" value="1.0" />
+    </bsdf>
+
+    <bsdf type="dielectric" id="flower_v05_glass_middle-material-nocolor">
+        <float name="intIOR" value="1.5" />
+        <float name="extIOR" value="1.0" />
+    </bsdf>
+
+    <bsdf type="roughdielectric" id="flower_v05_glass_outer-material-nocolor">
+        <float name="intIOR" value="1.5" />
+        <float name="extIOR" value="1.0" />
+        <float name="alpha" value="0.3" />
+    </bsdf>
+
+    <bsdf type="roughdielectric" id="flower_v05_glass_outer_shell-material">
+         <float name="intIOR" value="1.5" />
+        <float name="extIOR" value="1.0" />
+        <float name="alpha" value="0.3" />
+        <rgb name="specularReflectance" value="1.0 0.9 0.98" />
+        <rgb name="specularTransmittance" value="1.0 0.9 0.98" />
+    </bsdf>
+
+
+    <!-- Complex bulb materials -->
+    <bsdf type="diffuse" id="flower_v05_bulb_filament-material">
+        <rgb name="reflectance" value="0.85 0.75 0.6" />
+    </bsdf>
+
+    <bsdf type="dielectric" id="flower_v05_bulb_inner_shell_1-material">
+        <float name="intIOR" value="1.80" />
+        <float name="extIOR" value="1.0" />
+    </bsdf>
+
+    <bsdf type="roughdielectric" id="flower_v05_bulb_inner_shell_2-material">
+        <float name="intIOR" value="1.0001" />
+        <float name="extIOR" value="1.0" />
+        <float name="alpha" value="0.6" />
+        <string name="distribution" value="ggx" />
+    </bsdf>
+    
+
+    <bsdf type="dielectric" id="flower_v05_bulb_inner_shell_3-material">
+        <float name="intIOR" value="1.50" />
+        <float name="extIOR" value="1.0" />
+    </bsdf>
+
+    <bsdf type="roughdielectric" id="flower_v05_bulb_outer_shell-material">
+        <float name="intIOR" value="1.52" />
+        <float name="extIOR" value="1.0" />
+        <float name="alpha" value="0.12" />
+        <string name="distribution" value="ggx" />
+    </bsdf>
+
+    <!-- Direct exported flower meshes -->
+    <shape type="obj" id="flower_v05_petals_outer_metal-shape">
+        <string name="filename" value="obj_export/Petals_outer/metalpart.obj" />
+        <ref id="flower_v05_frame-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_outer_glass_inner-shape">
+        <string name="filename" value="obj_export/Petals_outer/inner.obj" />
+        <ref id="flower_v05_glass_inner_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_outer_glass_middle-shape">
+        <string name="filename" value="obj_export/Petals_outer/middle.obj" />
+        <ref id="flower_v05_glass_middle_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_outer_glass_outer-shape">
+        <string name="filename" value="obj_export/Petals_outer/outer.obj" />
+        <ref id="flower_v05_glass_outer_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_middle_metal-shape">
+        <string name="filename" value="obj_export/Petals_middle/metalpart.obj" />
+        <ref id="flower_v05_frame-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_middle_glass_inner-shape">
+        <string name="filename" value="obj_export/Petals_middle/inner.obj" />
+        <ref id="flower_v05_glass_inner_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_middle_glass_middle-shape">
+        <string name="filename" value="obj_export/Petals_middle/middle.obj" />
+        <ref id="flower_v05_glass_middle_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_middle_glass_outer-shape">
+        <string name="filename" value="obj_export/Petals_middle/outer.obj" />
+        <ref id="flower_v05_glass_outer_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_inner_metal-shape">
+        <string name="filename" value="obj_export/Petals_inner/metalpart.obj" />
+        <ref id="flower_v05_frame-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_inner_glass_inner-shape">
+        <string name="filename" value="obj_export/Petals_inner/inner.obj" />
+        <ref id="flower_v05_glass_inner-material-nocolor" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_petals_inner_glass_outer-shape">
+        <string name="filename" value="obj_export/Petals_inner/outer.obj" />
+        <ref id="flower_v05_glass_outer-material-nocolor" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_glass_inner-shape">
+        <string name="filename" value="obj_export/glass_inner.obj" />
+        <transform name="toWorld">
+            <scale x="0.8" y="0.8" z="0.8" />
+        </transform>
+        <ref id="flower_v05_glass_inner_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_glass_middle-shape">
+        <string name="filename" value="obj_export/glass_middle.obj" />
+        <transform name="toWorld">
+            <scale x="0.8" y="0.8" z="0.8" />
+        </transform>
+        <ref id="flower_v05_glass_middle_shell-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_glass_outer-shape">
+        <string name="filename" value="obj_export/glass_outer.obj" />
+        <transform name="toWorld">
+            <scale x="0.8" y="0.8" z="0.8" />
+        </transform>
+        <ref id="flower_v05_glass_outer_shell-material" />
+    </shape>
+
+    <!-- Direct exported complex bulb -->
+    <shape type="obj" id="flower_v05_bulb_filament-shape">
+        <string name="filename" value="obj_export/ComplexBulb/filament.obj" />
+        <ref id="flower_v05_bulb_filament-material" />
+        <emitter type="area">
+            <rgb name="radiance" value="500000.0 500000.0 500000.0" />
+        </emitter>
+    </shape>
+
+    <shape type="obj" id="flower_v05_bulb_inner_shell_1-shape">
+        <string name="filename" value="obj_export/ComplexBulb/inner_shell_1.obj" />
+        <ref id="flower_v05_bulb_inner_shell_1-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_bulb_inner_shell_2-shape">
+        <string name="filename" value="obj_export/ComplexBulb/inner_shell_2.obj" />
+        <ref id="flower_v05_bulb_inner_shell_2-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_bulb_inner_shell_3-shape">
+        <string name="filename" value="obj_export/ComplexBulb/inner_shell_3.obj" />
+        <ref id="flower_v05_bulb_inner_shell_3-material" />
+    </shape>
+
+    <shape type="obj" id="flower_v05_bulb_outer_shell-shape">
+        <string name="filename" value="obj_export/ComplexBulb/outer_shell.obj" />
+        <ref id="flower_v05_bulb_outer_shell-material" />
+    </shape>
+</scene>

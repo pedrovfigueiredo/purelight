@@ -1,0 +1,28 @@
+{
+    "encoding": {
+        "otype": "Composite",
+        "nested": [
+            {
+                "otype": "DenseGrid",
+                "n_levels": 8,     
+                "n_features_per_level": 8,
+                "base_resolution": 8,
+                "per_level_scale": 1.405,
+                "interpolation": "Smoothstep",
+                "n_dims_to_encode": 3
+            },
+            {
+                "n_dims_to_encode": 1,
+                "otype": "OneBlob",
+                "n_bins": 32
+            }
+        ]
+    },
+    "network": {
+        "otype": "CutlassMLP",
+        "activation": "ReLU",
+        "output_activation": "None",
+        "n_neurons": 512,
+        "n_hidden_layers": 5
+    }
+}

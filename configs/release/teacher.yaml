@@ -1,0 +1,96 @@
+# Canonical configuration used by photon-map construction and the teacher flow.
+# The included rough-flower scene is the end-to-end release example.
+xml_file: assets/luminaires/rough_flower/flower_v0.5_dsd_dielectric_rough.xml
+binning_resolution: [128, 128, 128, 128]
+
+model:
+  path: models.real_NVP_PW_Quadratic.RealNVP_PW_Quadratic
+  samples_dim: 2
+  condition_dim: 5
+  L: 8
+  n_layers: 5
+  h_dim: 256
+  activation: relu
+  num_bins: 32
+  samples_enc: OneBlob
+  condition_enc: HashGrid(3)+OneBlob(2)
+  channel_conditioning: true
+  hemisphere_conditioning: false
+
+data:
+  bbox_multiplier: 5.0
+  dataset_type: sphere_luminaire
+  coords_pos: octahedral
+  coords_dir: disk_orthographic
+  dir_world_space: false
+  # Integrated RGB flux for the included rough flower. Recompute this when
+  # training another luminaire.
+  L_int: [0.7759016156196594, 0.2902827560901642, 0.6161647439002991]
+  num_samples: 32
+  num_chunks: 4
+  num_workers: -1
+  dataloader_drop_last: false
+  sphere_radius: null
+  sphere_center: null
+  data_mode: online
+  online_sample_scheme: rejection_sampling
+  online_max_depth: 128
+  online_rr_depth: 1
+  online_capacity: 4194304
+  online_chunk_size: 24576
+  use_gpu_for_online_datagen: true
+
+training:
+  optimizer: adamw
+  n_epochs: 100
+  lr: 0.001
+  grad_clip_norm: 2.0
+  lr_scheduler: cosine
+  lr_patience: 0
+  lr_factor: 0.5
+  lr_min: 1.0e-6
+  loss_scale: 1.0
+
+lr_schedule: cosine
+lr_warmup_steps: 0
+min_lr_ratio: 0.01
+ema_decay: 0.999
+save_freq: 5
+log_freq: 100
+experiments_dir: outputs/teacher
+log_file: training.log
+save_Lint_path: true
+tensorboard: true
+mixed_precision: "no"
+gradient_accumulation_steps: 1
+resume_from_ckpt: null
+load_only_model_weights: false
+
+validation_fibonacci_views: 9
+validation_every: 1
+validation_spp: 4
+validation_seed: 42
+validation_px_exr: null
+validation_dir_map: true
+validation_gt_dir_maps: false
+validation_gt_spp: 4096
+validation_gt_spp_batch: 8
+validation_gt_seed: 0
+validation_gt_max_depth: -1
+validation_gt_rr_depth: 1
+validation_save_channel_exrs: false
+
+# Direction-map resolution used by the teacher's validation renderer.
+visualization:
+  theta_resolution: 512
+  phi_resolution: 512
+
+photon_px_estimator: fixed_radius
+photon_fixed_radius_auto_k: 512
+photon_knn_k: 30
+photon_knn_search_k: 100
+photon_samples_per_epoch: 100000000
+photon_use_hemisphere_filter: true
+photon_allow_k_eff: true
+photon_report_insufficient: true
+photon_save_separate_channels: false

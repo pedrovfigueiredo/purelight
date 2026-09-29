@@ -1,0 +1,33 @@
+[project]
+name = "purelight"
+version = "0.1.0"
+description = "Official implementation of PureLight: Learning Complex Luminaires with Light Tracing"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "accelerate>=1.2,<2",
+    "h5py>=3.10,<4",
+    "mitsuba>=3.6,<4",
+    "ninja>=1.11,<2",
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.9,<5",
+    "pyyaml>=6,<7",
+    "scipy>=1.12,<2",
+    "tensorboard>=2.16,<3",
+    "tinycudann",
+    "torch>=2.5,<3",
+    "tqdm>=4.66,<5",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+tinycudann = { git = "https://github.com/NVlabs/tiny-cuda-nn", tag = "v2.0", subdirectory = "bindings/torch" }
+
+[tool.uv.extra-build-dependencies]
+tinycudann = ["torch", "setuptools<81"]

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use PureLight, please cite the SIGGRAPH Asia 2026 paper."
+title: "PureLight: Learning Complex Luminaires with Light Tracing"
+type: software
+license: CC-BY-4.0
+authors:
+  - family-names: Figueiredo
+    given-names: Pedro
+  - family-names: Li
+    given-names: Zixuan
+  - family-names: Wang
+    given-names: Beibei
+  - family-names: Hašan
+    given-names: Miloš
+  - family-names: Kalantari
+    given-names: Nima Khademi
+repository-code: "https://github.com/pedrovfigueiredo/purelight"
+url: "https://pedrovfigueiredo.github.io/projects/purelight/index.html"
+preferred-citation:
+  type: conference-paper
+  title: "PureLight: Learning Complex Luminaires with Light Tracing"
+  authors:
+    - family-names: Figueiredo
+      given-names: Pedro
+    - family-names: Li
+      given-names: Zixuan
+    - family-names: Wang
+      given-names: Beibei
+    - family-names: Hašan
+      given-names: Miloš
+    - family-names: Kalantari
+      given-names: Nima Khademi
+  collection-title: "SIGGRAPH Asia 2026 Conference Papers"
+  year: 2026
+  doi: "10.1145/3829340.3842314"

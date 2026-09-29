@@ -1,0 +1,60 @@
+# PureLight "Ours": unbiased learned directional importance sampling.
+experiments_dir: outputs/importance/ours
+distill_ckpt: outputs/appearance/distilled_model_torch_normals.pt
+xml_file: assets/luminaires/rough_flower/unified_emitter.xml
+
+model:
+  path: models.real_NVP_PW_Quadratic.RealNVP_PW_Quadratic_TCNN
+  samples_dim: 2
+  condition_dim: 4
+  L: 4
+  n_layers: 5
+  h_dim: 128
+  activation: relu
+  num_bins: 32
+  samples_enc: OneBlob
+  condition_enc: DenseGrid(3)+OneBlob(1)
+  channel_conditioning: false
+
+data:
+  include_theta_c: true
+  sphere_center: [0.0, 0.0, 0.0]
+  sphere_radius: 0.5
+  max_distance_multiplier: 15.0
+  radius_sampling_mode: uniform
+  cap_parameterization: disk_concentric
+
+training:
+  steps_per_epoch: 1000
+  n_epochs: 100
+  batch_size: 1024
+  cap_samples_per_point: 256
+  cap_stratified: true
+  optimizer: adamw
+  lr: 0.001
+  grad_clip_norm: 2.0
+  skip_nonfinite_steps: true
+  nonfinite_log_limit: 20
+  lr_scheduler: cosine
+  lr_patience: 0
+  lr_factor: 0.5
+  lr_min: 1.0e-6
+  loss_scale: 1.0
+  training_objective: kl
+
+lr_schedule: cosine
+lr_warmup_steps: 0
+min_lr_ratio: 0.01
+ema_decay: 0.999
+validation:
+  validation_enabled: true
+  validation_every: 1
+  validation_views: 9
+  validation_distance_multipliers: [1, 5, 10, 15]
+  validation_hist_res: 256
+  validation_chunk: 262144
+log_freq: 50
+save_freq: 5
+device: cuda
+distill_tcnn_config: configs/distill/appearance_net_9d_hash_large.json
+distill_dir_space: world

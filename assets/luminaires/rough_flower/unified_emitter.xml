@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<scene version="3.6.4">
+    <integrator type="path">
+        <integer name="max_depth" value="-1" />
+        <integer name="rr_depth" value="1" />
+    </integrator>
+
+    <sensor type="perspective">
+        <float name="fov" value="70"/>
+        <string name="fov_axis" value="x"/>
+        <float name="near_clip" value="0.1"/>
+        <float name="far_clip" value="10000.0"/>
+        <transform name="to_world">
+            <lookat origin="0, 0, -5" target="0, 0, 0" up="0, 1, 0"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sample_count" value="64"/>
+        </sampler>
+        <film type="hdrfilm">
+            <string name="file_format" value="openexr"/>
+            <string name="pixel_format" value="rgba"/>
+            <integer name="width" value="1024"/>
+            <integer name="height" value="1024"/>
+        </film>
+    </sensor>
+
+    <shape id="unified_shape" type="obj">
+        <string name="filename" value="UnifiedMeshRough.obj" />
+        <bsdf type="twosided">
+			<bsdf type="diffuse">
+				<rgb name="reflectance" value="0, 0, 0" />
+			</bsdf>
+		</bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="17 12 4" />
+        </emitter>
+    </shape>
+</scene>

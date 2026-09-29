@@ -1,0 +1,28 @@
+# Model configuration accompanying the pretrained Ours proposal checkpoint.
+distill_ckpt: checkpoints/rough_flower/distilled_appearance.pt
+xml_file: assets/luminaires/rough_flower/unified_emitter.xml
+
+model:
+  path: models.real_NVP_PW_Quadratic.RealNVP_PW_Quadratic_TCNN
+  samples_dim: 2
+  condition_dim: 4
+  L: 4
+  n_layers: 5
+  h_dim: 128
+  activation: relu
+  num_bins: 32
+  samples_enc: OneBlob
+  condition_enc: DenseGrid(3)+OneBlob(1)
+  channel_conditioning: false
+
+data:
+  include_theta_c: true
+  sphere_center: [0.0, 0.0, 0.0]
+  sphere_radius: 0.5
+  max_distance_multiplier: 15.0
+  radius_sampling_mode: uniform
+  cap_parameterization: disk_concentric
+
+device: cuda
+distill_tcnn_config: configs/distill/appearance_net_9d_hash_large.json
+distill_dir_space: world
